@@ -275,7 +275,7 @@ abstract class Container implements ContainerInterface
      *
      * @return self
      */
-    public static function getInstance(Container $instance = null)
+    public static function getInstance(?Container $instance = null)
     {
         if (null !== $instance) {
             self::$instance = $instance;
