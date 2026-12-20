@@ -467,7 +467,7 @@ class ContainerTest extends TestCase
     public function make_should_throw_a_NotFoundException_if_the_given_abstract_is_undefined()
     {
         $this->expectException(NotFoundException::class);
-        ( new Concrete() )->make(Concrete::UNDEFINED_KEY);
+        (new Concrete())->make(Concrete::UNDEFINED_KEY);
     }
 
     /**
