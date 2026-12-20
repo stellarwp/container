@@ -210,19 +210,19 @@ abstract class Container implements ContainerInterface
             if (null === $config[$abstract]) {
                 $resolved = new $abstract();
 
-            // If given a string that references a container definition, treat this as an alias.
+                // If given a string that references a container definition, treat this as an alias.
             } elseif (is_string($config[$abstract]) && $this->has($config[$abstract])) {
                 $resolved = $this->make($config[$abstract]);
 
-            // If the definition is a non-closure object, simply return it.
+                // If the definition is a non-closure object, simply return it.
             } elseif (is_object($config[$abstract]) && ! $config[$abstract] instanceof \Closure) {
                 $resolved = $config[$abstract];
 
-            // If the definition is callable, execute it and return the result.
+                // If the definition is callable, execute it and return the result.
             } elseif (is_callable($config[$abstract])) {
                 $resolved = $config[$abstract]($this);
 
-            // If all else fails, throw an exception.
+                // If all else fails, throw an exception.
             } else {
                 throw new ContainerException(sprintf('Unhandled definition type (%s)', gettype($config[$abstract])));
             }
@@ -275,7 +275,7 @@ abstract class Container implements ContainerInterface
      *
      * @return self
      */
-    public static function getInstance(Container $instance = null)
+    public static function getInstance(?Container $instance = null)
     {
         if (null !== $instance) {
             self::$instance = $instance;

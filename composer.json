@@ -31,12 +31,12 @@
     },
     "minimum-stability": "stable",
     "require": {
-        "php": "^5.6 | ^7.0 | ^8.0",
+        "php": "^7.1 || ^8.0",
         "psr/container": "~1.0.0"
     },
     "require-dev": {
         "league/climate": "^3.8",
-        "stellarwp/coding-standards": "dev-develop",
+        "stellarwp/coding-standards": "^0.9",
         "szepeviktor/phpstan-wordpress": "^1.0",
         "yoast/phpunit-polyfills": "^1.0"
     },
@@ -80,6 +80,13 @@
     "config": {
         "preferred-install": "dist",
         "sort-packages": true,
+        "audit": {
+            "ignore": {
+                "PKSA-mh9b-91zm-m1gy": "wp-coding-standards/wpcs: dev-only linting tool, not shipped; stellarwp/coding-standards ^0.9 pins wpcs ^2.3.",
+                "PKSA-rdkp-vv9z-mjkg": "squizlabs/php_codesniffer: dev-only linting tool (via wpcs), not shipped.",
+                "PKSA-z3gr-8qht-p93v": "phpunit/phpunit: dev-only test runner, not shipped. The only releases that install on PHP 7.1 and 7.2 are affected."
+            }
+        },
         "allow-plugins": {
             "dealerdirect/phpcodesniffer-composer-installer": true
         }
