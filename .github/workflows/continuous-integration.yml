@@ -32,11 +32,8 @@ jobs:
           extensions: mbstring, intl
           coverage: none
 
-      # The only PHPUnit releases that install on PHP 7.1 and 7.2 have security advisories,
-      # which Composer blocks by default. They're test-only, so allow them here.
       - name: Remove unneeded Composer dependencies
         run: |
-          composer config audit.block-insecure false
           composer remove --dev --no-progress --no-update \
             league/climate \
             stellarwp/coding-standards \
